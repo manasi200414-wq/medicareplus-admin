@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Details</title>
+  <style>
+    /* Medicare Plus - Doctor Details Page */
+    
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --primary-blue: #2C5F7C;
+      --primary-teal: #3A9FB5;
+      --accent-warm: #5DADE2;
+      --success-green: #52B788;
+      --background-light: #F8FAFB;
+      --background-white: #FFFFFF;
+      --text-primary: #2C3E50;
+      --text-secondary: #607D8B;
+      --border-light: #E1E8ED;
+      --shadow-sm: 0 2px 8px rgba(44, 95, 124, 0.08);
+      --shadow-md: 0 4px 16px rgba(44, 95, 124, 0.12);
+      --shadow-lg: 0 8px 24px rgba(44, 95, 124, 0.15);
+      --gradient-primary: linear-gradient(135deg, #2C5F7C 0%, #3A9FB5 100%);
+      --hover-teal: #2A8A9E;
+    }
+
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--background-light);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    /* ===== BACK BUTTON ===== */
+    button[onclick*="doctors.html"] {
+      background: var(--background-white);
+      color: var(--primary-blue);
+      border: 2px solid var(--border-light);
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    button[onclick*="doctors.html"]:hover {
+      background: var(--primary-blue);
+      color: white;
+      border-color: var(--primary-blue);
+      transform: translateX(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ===== HEADINGS ===== */
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 2rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-blue);
+      margin-bottom: 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    h2::before {
+      content: '';
+      width: 4px;
+      height: 28px;
+      background: var(--gradient-primary);
+      border-radius: 2px;
+    }
+
+    /* ===== DOCTOR INFO SECTION ===== */
+    #doctorInfo {
+      background: var(--background-white);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--primary-teal);
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    #doctorInfo:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    /* ===== HORIZONTAL RULE ===== */
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--border-light) 10%, 
+        var(--border-light) 90%, 
+        transparent 100%);
+      margin: 3rem 0;
+    }
+
+    /* ===== ADD BUTTONS ===== */
+    #addPatientBtn,
+    #addCaregiverBtn {
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      padding: 0.875rem 1.75rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #addPatientBtn:hover,
+    #addCaregiverBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      background: linear-gradient(135deg, #245064 0%, #2A8A9E 100%);
+    }
+
+    #addPatientBtn:active,
+    #addCaregiverBtn:active {
+      transform: translateY(0);
+    }
+
+    /* ===== TABLES ===== */
+    table {
+      width: 100%;
+      background: var(--background-white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border-collapse: separate;
+      border-spacing: 0;
+      border: none;
+      margin-bottom: 2rem;
+    }
+
+    thead {
+      background: var(--gradient-primary);
+    }
+
+    thead tr th {
+      color: white;
+      font-weight: 600;
+      text-align: left;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: linear-gradient(90deg, 
+        rgba(93, 173, 226, 0.05) 0%, 
+        rgba(93, 173, 226, 0.02) 100%);
+      transform: scale(1.01);
+    }
+
+    tbody tr td {
+      padding: 1.25rem 1.5rem;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      border: none;
+    }
+
+    tbody tr td:first-child {
+      font-weight: 600;
+      color: var(--primary-blue);
+    }
+
+    /* Empty state for tables */
+    #patientsTable:empty::after,
+    #caregiversTable:empty::after {
+      content: 'No records available';
+      display: block;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      h2 {
+        font-size: 1.25rem;
+      }
+
+      table {
+        font-size: 0.85rem;
+      }
+
+      thead tr th,
+      tbody tr td {
+        padding: 1rem;
+      }
+
+      #doctorInfo {
+        padding: 1.5rem;
+      }
+
+      button[onclick*="doctors.html"],
+      #addPatientBtn,
+      #addCaregiverBtn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* For very small mobile screens - make tables scrollable */
+    @media (max-width: 600px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      thead tr th,
+      tbody tr td {
+        padding: 0.875rem;
+      }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #doctorInfo,
+    table {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    /* ===== ACCESSIBILITY ===== */
+    button:focus-visible {
+      outline: 3px solid var(--accent-warm);
+      outline-offset: 3px;
+    }
+
+    /* ===== SMOOTH SCROLLING ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="location.href='doctors.html'">← Back to Doctors</button>
+
+  <h1>Doctor Details</h1>
+
+  <!-- Doctor Info -->
+  <div id="doctorInfo"></div>
+
+  <hr />
+
+  <!-- Patients Section -->
+  <h2>Patients</h2>
+<button id="addPatientBtn">➕ Add Patient</button>
+
+
+
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Caregiver ID</th>
+      </tr>
+    </thead>
+    <tbody id="patientsTable"></tbody>
+  </table>
+
+  <hr />
+
+  <!-- Caregivers Section -->
+  <h2>Caregivers</h2>
+  
+<button id="addCaregiverBtn">➕ Add Caregiver</button>
+
+
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody id="caregiversTable"></tbody>
+  </table>
+
+  <script type="module" src="js/doctorDetails.js"></script>
+</body>
+</html>

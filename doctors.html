@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctors</title>
+  <style>
+    /* Medicare Plus - Doctors Page */
+    
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --primary-blue: #2C5F7C;
+      --primary-teal: #3A9FB5;
+      --accent-warm: #5DADE2;
+      --success-green: #52B788;
+      --background-light: #F8FAFB;
+      --background-white: #FFFFFF;
+      --text-primary: #2C3E50;
+      --text-secondary: #607D8B;
+      --border-light: #E1E8ED;
+      --shadow-sm: 0 2px 8px rgba(44, 95, 124, 0.08);
+      --shadow-md: 0 4px 16px rgba(44, 95, 124, 0.12);
+      --shadow-lg: 0 8px 24px rgba(44, 95, 124, 0.15);
+      --gradient-primary: linear-gradient(135deg, #2C5F7C 0%, #3A9FB5 100%);
+      --hover-teal: #2A8A9E;
+    }
+
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--background-light);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 2rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    /* ===== BACK BUTTON ===== */
+    button[onclick*="dashboard.html"] {
+      background: var(--background-white);
+      color: var(--primary-blue);
+      border: 2px solid var(--border-light);
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    button[onclick*="dashboard.html"]:hover {
+      background: var(--primary-blue);
+      color: white;
+      border-color: var(--primary-blue);
+      transform: translateX(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    button[onclick*="dashboard.html"]:active {
+      transform: translateX(-2px);
+    }
+
+    /* ===== TABLE CONTAINER ===== */
+    table {
+      width: 100%;
+      background: var(--background-white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border-collapse: separate;
+      border-spacing: 0;
+      border: none;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    /* ===== TABLE HEADER ===== */
+    thead {
+      background: var(--gradient-primary);
+    }
+
+    thead tr th {
+      color: white;
+      font-weight: 600;
+      text-align: left;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+    }
+
+    /* Action column centered */
+    thead tr th:last-child {
+      text-align: center;
+    }
+
+    /* ===== TABLE BODY ===== */
+    tbody tr {
+      border-bottom: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: linear-gradient(90deg, 
+        rgba(93, 173, 226, 0.05) 0%, 
+        rgba(93, 173, 226, 0.02) 100%);
+      transform: scale(1.005);
+    }
+
+    tbody tr td {
+      padding: 1.25rem 1.5rem;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      border: none;
+    }
+
+    /* Name column emphasized */
+    tbody tr td:first-child {
+      font-weight: 600;
+      color: var(--primary-blue);
+    }
+
+    /* Action column centered */
+    tbody tr td:last-child {
+      text-align: center;
+    }
+
+    /* Empty state for table */
+    #doctorsTable:empty::after {
+      content: 'No doctors available';
+      display: block;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    /* ===== ACTION BUTTONS IN TABLE ===== */
+    tbody tr td button,
+    tbody tr td a {
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 2px 6px rgba(44, 95, 124, 0.2);
+    }
+
+    tbody tr td button:hover,
+    tbody tr td a:hover {
+      background: linear-gradient(135deg, #245064 0%, #2A8A9E 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(44, 95, 124, 0.3);
+    }
+
+    tbody tr td button:active,
+    tbody tr td a:active {
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+      thead tr th,
+      tbody tr td {
+        padding: 1rem;
+        font-size: 0.875rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      button[onclick*="dashboard.html"] {
+        width: 100%;
+        justify-content: center;
+      }
+
+      table {
+        font-size: 0.85rem;
+      }
+
+      thead tr th,
+      tbody tr td {
+        padding: 0.875rem;
+      }
+    }
+
+    /* For mobile - make table scrollable horizontally */
+    @media (max-width: 600px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      thead tr th,
+      tbody tr td {
+        padding: 0.75rem;
+        font-size: 0.8rem;
+      }
+
+      tbody tr td button,
+      tbody tr td a {
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    h1 {
+      animation: slideIn 0.5s ease-out;
+    }
+
+    button[onclick*="dashboard.html"] {
+      animation: slideIn 0.5s ease-out 0.1s backwards;
+    }
+
+    /* ===== LOADING STATE ===== */
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    #doctorsTable.loading {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* ===== ACCESSIBILITY ===== */
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent-warm);
+      outline-offset: 3px;
+    }
+
+    /* ===== SMOOTH SCROLLING ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ===== TABLE BADGES (if needed for status) ===== */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-active {
+      background: rgba(82, 183, 136, 0.2);
+      color: var(--success-green);
+    }
+
+    .badge-inactive {
+      background: rgba(231, 76, 60, 0.2);
+      color: #E74C3C;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Doctors</h1>
+
+  <button onclick="location.href='dashboard.html'">
+    ← Back to Dashboard
+  </button>
+
+  <table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Hospital</th>
+        <th>Specialization</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="doctorsTable">
+      <!-- Doctors will be injected here -->
+    </tbody>
+  </table>
+
+  <script type="module" src="js/doctors.js"></script>
+</body>
+</html>

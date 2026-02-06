@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h1>Admin Dashboard</h1>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Doctors</h3>
+      <p id="doctorCount">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Patients</h3>
+      <p id="patientCount">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Caregivers</h3>
+      <p id="caregiverCount">0</p>
+    </div>
+  </div>
+
+  <button onclick="location.href='doctors.html'">
+    View Doctors
+  </button>
+
+  <!-- Dashboard logic -->
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

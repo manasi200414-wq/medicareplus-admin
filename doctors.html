@@ -54,7 +54,7 @@
     }
 
     /* ===== BACK BUTTON ===== */
-    button[onclick*="dashboard.html"] {
+    button {
       background: var(--background-white);
       color: var(--primary-blue);
       border: 2px solid var(--border-light);
@@ -71,7 +71,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    button[onclick*="dashboard.html"]:hover {
+    button:hover {
       background: var(--primary-blue);
       color: white;
       border-color: var(--primary-blue);
@@ -79,7 +79,7 @@
       box-shadow: var(--shadow-md);
     }
 
-    button[onclick*="dashboard.html"]:active {
+    button:active {
       transform: translateX(-2px);
     }
 
@@ -214,7 +214,7 @@
         font-size: 1.75rem;
       }
 
-      button[onclick*="dashboard.html"] {
+      button {
         width: 100%;
         justify-content: center;
       }
@@ -278,7 +278,7 @@
       animation: slideIn 0.5s ease-out;
     }
 
-    button[onclick*="dashboard.html"] {
+    button{
       animation: slideIn 0.5s ease-out 0.1s backwards;
     }
 
@@ -337,7 +337,9 @@
   <button onclick="location.href='dashboard.html'">
     ← Back to Dashboard
   </button>
-
+<button onclick="location.href='add-doctor.html'">
+  ➕ Add Doctor
+</button>
   <table border="1" cellpadding="10" cellspacing="0">
     <thead>
       <tr>
